@@ -1,0 +1,67 @@
+.student-container {
+  display: flex;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #fef3c7 0%, #fed7aa 100%);
+  padding: 1.5rem;
+}
+
+.student-box {
+  max-width: 48rem;
+  border-radius: 1.5rem;
+  background-color: rgba(255, 255, 255, 0.95);
+  padding: 3rem;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  border-top: 5px solid #f59e0b;
+}
+
+.student-box h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #b45309;
+}
+
+.student-box ol {
+  margin-top: 1.5rem;
+  margin-left: 1.5rem;
+  font-size: 1.125rem;
+  line-height: 2;
+  color: #451a03;
+}
+
+.student-box ol li {
+  margin-bottom: 0.5rem;
+}
+
+.student-box .profile-link {
+  display: block;
+  margin-top: 2rem;
+  font-size: 1rem;
+  color: #92400e;
+  text-align: center;
+  font-style: italic;
+}
+
+@media (prefers-color-scheme: dark) {
+  .student-container {
+    background: linear-gradient(135deg, #7c2d12 0%, #92400e 100%);
+  }
+
+  .student-box {
+    background-color: rgba(28, 25, 23, 0.95);
+    border-top-color: #fbbf24;
+  }
+
+  .student-box h1 {
+    color: #fbbf24;
+  }
+
+  .student-box ol {
+    color: #fef3c7;
+  }
+
+  .student-box .profile-link {
+    color: #fcd34d;
+  }
+}
