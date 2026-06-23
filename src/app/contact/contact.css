@@ -3,47 +3,47 @@
   min-height: 100vh;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+  background: transparent;
   padding: 1.5rem;
 }
 
 .contact-box {
   max-width: 48rem;
   border-radius: 1.5rem;
-  background-color: rgba(255, 255, 255, 0.95);
+  background-color: var(--surface);
   padding: 3rem;
   box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
-  border-right: 5px solid #22c55e;
+  border-right: 5px solid var(--accent);
 }
 
 .contact-box h1 {
   font-size: 2rem;
   font-weight: 700;
-  color: #166534;
+  color: var(--text);
 }
 
 .contact-box p {
   margin-top: 1.5rem;
   font-size: 1.125rem;
   line-height: 1.8;
-  color: #365314;
+  color: var(--muted);
 }
 
 @media (prefers-color-scheme: dark) {
   .contact-container {
-    background: linear-gradient(135deg, #143a1d 0%, #164d31 100%);
+    background: transparent;
   }
 
   .contact-box {
-    background-color: rgba(20, 33, 23, 0.95);
-    border-right-color: #4ade80;
+    background-color: var(--surface);
+    border-right-color: var(--accent-strong);
   }
 
   .contact-box h1 {
-    color: #4ade80;
+    color: var(--accent-strong);
   }
 
   .contact-box p {
-    color: #dcfce7;
+    color: var(--muted);
   }
 }

@@ -1,14 +1,10 @@
-import "./about.css";
-
 export default function AboutPage() {
   return (
-    <main className="about-container">
-      <div className="about-box">
-        <h1>About This Portal</h1>
-        <p>
-          This website demonstrates File-Based Routing in Next.js.
-        </p>
-      </div>
+    <main className="page-panel">
+      <section className="panel-hero">
+        <h1 className="page-title">About This Portal</h1>
+        <p className="page-copy">This website demonstrates File-Based Routing in Next.js.</p>
+      </section>
     </main>
   );
 }

@@ -1,32 +1,19 @@
-import Link from "next/link";
 import "./globals.css";
+import { SiteHeader } from "./components/SiteHeader";
 
 export const metadata = {
-  title: "My App",
-  description: "Simple Next.js app with navigation",
+  title: "Student Portal",
+  description: "A polished student portal with clear navigation and modern UI.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="h-full antialiased">
-      <body className="min-h-full flex flex-col bg-zinc-50 text-black dark:bg-black dark:text-zinc-50">
-        <header className="border-b border-black/10 bg-white/90 px-6 py-4 dark:border-white/10 dark:bg-zinc-950/90">
-          <nav className="mx-auto flex max-w-5xl items-center justify-between gap-4 text-sm sm:text-base">
-            <Link href="/" className="hover:text-slate-700 dark:hover:text-zinc-200">
-              Home
-            </Link>
-            <Link href="/about" className="hover:text-slate-700 dark:hover:text-zinc-200">
-              About
-            </Link>
-            <Link href="/student" className="hover:text-slate-700 dark:hover:text-zinc-200">
-              Student
-            </Link>
-            <Link href="/contact" className="hover:text-slate-700 dark:hover:text-zinc-200">
-              Contact
-            </Link>
-          </nav>
-        </header>
-        <main className="flex min-h-[calc(100vh-72px)] flex-1">{children}</main>
+    <html lang="en" className="h-full scroll-smooth">
+      <body className="flex min-h-full flex-col text-slate-900 selection:bg-cyan-300 selection:text-slate-900 dark:text-slate-100">
+        <SiteHeader />
+        <main className="flex min-h-[calc(100vh-96px)] flex-1 items-stretch justify-center px-4 py-10 sm:px-6 lg:px-8">
+          {children}
+        </main>
       </body>
     </html>
   );

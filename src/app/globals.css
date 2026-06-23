@@ -1,26 +1,572 @@
 @import "tailwindcss";
 
+html {
+  min-height: 100vh;
+  background: url('/background.jpg') center/cover fixed no-repeat;
+  background-color: #f8fafc;
+  position: relative;
+}
+
+html::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.12);
+  pointer-events: none;
+  z-index: 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  html {
+    background: url('/background.jpg') center/cover fixed no-repeat;
+    background-color: #0b1220;
+  }
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --background: transparent;
+  --bg-color: #f8fafc;
+  --surface: rgba(255, 255, 255, 0.65); /* panel translucent */
+  --surface-strong: rgba(255, 255, 255, 0.88); /* stronger panel for modals/forms */
+  --panel-border: rgba(15, 23, 42, 0.08);
+  --text: #1a1a2e;
+  --muted: #64748b;
+  --accent: #0ea5e9;
+  --accent-strong: #0369a1;
+  --border: rgba(15, 23, 42, 0.12);
+  --shadow: 0 16px 48px rgba(15, 23, 42, 0.06);
 }
 
 @theme inline {
   --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-foreground: var(--text);
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    color-scheme: dark;
+    --background: transparent;
+    --bg-color: #0b1220;
+    --surface: rgba(20, 24, 45, 0.65);
+    --surface-strong: rgba(20, 24, 45, 0.9);
+    --panel-border: rgba(255,255,255,0.06);
+    --text: #e4e8f5;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-strong: #7dd3fc;
+    --border: rgba(148, 163, 184, 0.2);
+    --shadow: 0 16px 48px rgba(0, 0, 0, 0.35);
   }
 }
 
+* {
+  box-sizing: border-box;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  min-height: 100%;
+  position: relative;
+  z-index: 1;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--text);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+p,
+li {
+  line-height: 1.75;
+}
+
+.page-panel {
+  width: min(96rem, 100%);
+  display: grid;
+  gap: 2rem;
+  margin: 0 auto;
+}
+
+.panel-hero,
+article {
+  background: var(--surface);
+  border: 1px solid var(--panel-border);
+  border-radius: 1.75rem;
+  box-shadow: var(--shadow);
+  padding: 2.25rem;
+  backdrop-filter: blur(10px);
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-strong);
+}
+
+.page-title {
+  margin: 0;
+  font-size: clamp(2rem, 3vw, 3rem);
+  line-height: 1.05;
+  font-weight: 800;
+}
+
+/* Improve readability when text sits directly on the background */
+.page-title,
+.page-copy,
+p,
+li,
+.site-logo,
+.feature-card h2,
+.info-card h2,
+.student-list strong,
+.detail-value {
+  text-shadow: 0 1px 2px rgba(0,0,0,0.45);
+}
+
+.page-copy {
+  margin: 1.25rem 0 0;
+  color: var(--muted);
+  max-width: 55rem;
+}
+
+.feature-grid,
+.info-grid,
+.contact-grid {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+}
+
+.feature-card,
+.info-card {
+  background: var(--surface);
+  border: 1px solid var(--panel-border);
+  border-radius: 1.25rem;
+  padding: 1.5rem;
+}
+
+.feature-card h2,
+.info-card h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--text);
+}
+
+.feature-card p,
+.info-card p {
+  margin: 0.75rem 0 0;
+  color: var(--muted);
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: min(100%, 96rem);
+  margin: 0 auto;
+  padding: 1rem 1.25rem;
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  border-bottom: 1px solid var(--panel-border);
+  backdrop-filter: blur(10px);
+}
+
+.site-brand {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.site-logo {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.site-tagline {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.btn-view {
+  background: rgba(2,6,23,0.06);
+  color: var(--accent-strong);
+}
+.btn-view:hover {
+  background: rgba(2,6,23,0.12);
+  transform: translateY(-1px);
+}
+
+.button-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1.75rem;
+  padding: 0.95rem 1.4rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  color: white;
+  font-weight: 700;
+  box-shadow: 0 18px 35px rgba(2,6,23,0.06);
+}
+
+.student-list {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.student-list li {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1.35rem 1.5rem;
+  border-radius: 1.25rem;
+  border: 1px solid var(--panel-border);
+  background: color-mix(in srgb, var(--surface) 85%, transparent);
+}
+
+.student-list strong {
+  display: block;
+  font-size: 1.05rem;
+}
+
+.student-list span {
+  color: var(--muted);
+}
+
+.student-table-container {
+  margin-top: 2rem;
+  overflow-x: auto;
+  border-radius: 1.25rem;
+  border: 1px solid var(--panel-border);
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+.student-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.student-table thead {
+  background: rgba(2,6,23,0.04);
+  border-bottom: 2px solid var(--border);
+}
+
+.student-table th {
+  padding: 1rem 1.25rem;
+  text-align: left;
+  font-weight: 800;
+  color: var(--text);
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.student-table td {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+
+.student-table tbody tr:hover {
+  background: rgba(2,6,23,0.02);
+}
+
+.action-buttons {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.btn-view {
+  background: rgba(2,6,23,0.06);
+  color: var(--accent-strong);
+}
+.btn-view:hover {
+  background: rgba(2,6,23,0.12);
+  transform: translateY(-1px);
+}
+
+.btn-edit {
+  background: rgba(168, 85, 247, 0.2);
+  color: #a78bfa;
+}
+
+.btn-edit:hover {
+  background: rgba(168, 85, 247, 0.35);
+  transform: translateY(-1px);
+}
+
+.btn-delete {
+  background: rgba(239, 68, 68, 0.2);
+  color: #fca5a5;
+}
+
+.btn-delete:hover {
+  background: rgba(239, 68, 68, 0.35);
+  transform: translateY(-1px);
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  animation: fadeIn 200ms ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.modal-content {
+  position: relative;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid var(--border);
+  border-radius: 1.75rem;
+  padding: 2rem;
+  max-width: 32rem;
+  width: 90%;
+  box-shadow: var(--shadow);
+  animation: slideUp 300ms ease;
+  backdrop-filter: blur(12px);
+}
+.modal-content {
+  position: relative;
+  background: var(--surface-strong);
+  border: 1px solid var(--panel-border);
+  border-radius: 1.75rem;
+  padding: 2rem;
+  max-width: 32rem;
+  width: 90%;
+  box-shadow: var(--shadow);
+  animation: slideUp 300ms ease;
+  backdrop-filter: blur(12px);
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(2rem);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: none;
+  background: rgba(0,0,0,0.06);
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 150ms ease;
+  color: var(--accent-strong);
+}
+.modal-close:hover {
+  background: rgba(0,0,0,0.12);
+  transform: rotate(90deg);
+}
+
+.modal-title {
+  margin: 0 0 1.5rem;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.student-details {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.detail-row {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.detail-row:last-child {
+  border-bottom: none;
+}
+
+.detail-label {
+  font-weight: 700;
+  color: var(--accent);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.detail-value {
+  color: var(--text);
+  font-size: 1.05rem;
+}
+
+.edit-form {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.form-group {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  font-weight: 700;
+  color: var(--text);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.form-group input {
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1rem;
+  transition: all 150ms ease;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--surface-strong);
+  box-shadow: 0 0 0 3px rgba(2,6,23,0.06);
+}
+
+.form-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.btn-save {
+  padding: 0.9rem 1.25rem;
+  border: none;
+  border-radius: 0.75rem;
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+
+.btn-save:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(2,6,23,0.08);
+}
+
+.btn-cancel {
+  padding: 0.9rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: transparent;
+  color: var(--text);
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+
+.btn-cancel:hover {
+  background: rgba(15, 23, 42, 0.06);
+  border-color: var(--accent);
+}
+
+
+@media (prefers-color-scheme: dark) {
+  .page-panel,
+  .panel-hero,
+  article,
+  .feature-card,
+  .info-card,
+  .student-list li,
+  .button-primary,
+  .site-header {
+    background: color-mix(in srgb, var(--surface) 85%, transparent);
+  }
+
+  .panel-hero,
+  article,
+  .feature-card,
+  .info-card,
+  .student-list li {
+    border-color: var(--panel-border);
+  }
+
+  .button-primary {
+    box-shadow: 0 18px 35px rgba(2,6,23,0.16);
+  }
+
+  .form-group input {
+    background: var(--surface);
+  }
+
+  .form-group input:focus {
+    background: var(--surface-strong);
+    box-shadow: 0 0 0 3px rgba(2,6,23,0.12);
+  }
+
+  .btn-cancel:hover {
+    background: rgba(148, 163, 184, 0.12);
+  }
 }

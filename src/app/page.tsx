@@ -1,17 +1,10 @@
-import "./home.css";
-
 export default function Home() {
   return (
-    <main className="home-container">
-      <div className="home-box">
-        <h1>Student Information Portal</h1>
-        <p>
-          Welcome to the Student Information Portal.
-        </p>
-        <p>
-          Use the navigation menu to explore the website.
-        </p>
-      </div>
+    <main className="page-panel">
+      <section className="panel-hero">
+        <h1 className="page-title">Welcome to the Student Information Portal.</h1>
+        <p className="page-copy">Use the navigation menu to explore the website.</p>
+      </section>
     </main>
   );
 }
